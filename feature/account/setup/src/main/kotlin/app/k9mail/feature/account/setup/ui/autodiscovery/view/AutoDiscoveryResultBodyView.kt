@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.feature.account.setup.R
 import app.k9mail.feature.account.setup.ui.autodiscovery.AccountSetupTestTags
 import net.thunderbird.components.ui.bolt.atom.button.ButtonText
@@ -58,7 +58,7 @@ internal fun AutoDiscoveryResultBodyView(
         }
 
         val outgoingServerSettings = settings.outgoingServerSettings
-        if (outgoingServerSettings is SmtpServerSettings) {
+        if (outgoingServerSettings is DefaultOutgoingServerSettings) {
             Spacer(modifier = Modifier.height(BoltTheme.sizes.smaller))
             AutoDiscoveryServerSettingsView(
                 protocolName = "SMTP",

@@ -3,7 +3,7 @@ package app.k9mail.feature.account.setup.domain
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.autodiscovery.demo.DemoServerSettings
 import app.k9mail.feature.account.common.domain.entity.toAuthType
 import app.k9mail.feature.account.common.domain.entity.toMailConnectionSecurity
@@ -46,13 +46,13 @@ private fun DefaultIncomingServerSettings.toImapServerSettings(password: String?
  */
 fun OutgoingServerSettings.toServerSettings(password: String?): ServerSettings {
     return when (this) {
-        is SmtpServerSettings -> this.toSmtpServerSettings(password)
+        is DefaultOutgoingServerSettings -> this.toSmtpServerSettings(password)
         is DemoServerSettings -> this.serverSettings
         else -> throw IllegalArgumentException("Unknown server settings type: $this")
     }
 }
 
-private fun SmtpServerSettings.toSmtpServerSettings(password: String?): ServerSettings {
+private fun DefaultOutgoingServerSettings.toSmtpServerSettings(password: String?): ServerSettings {
     return ServerSettings(
         type = "smtp",
         host = hostname.value,

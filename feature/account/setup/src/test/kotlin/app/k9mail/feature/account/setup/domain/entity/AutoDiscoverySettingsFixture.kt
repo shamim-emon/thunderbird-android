@@ -4,7 +4,7 @@ import app.k9mail.autodiscovery.api.AuthenticationType
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.ConnectionSecurity
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import net.thunderbird.core.common.net.toHostname
 import net.thunderbird.core.common.net.toPort
 
@@ -18,7 +18,7 @@ object AutoDiscoverySettingsFixture {
             authenticationTypes = listOf(AuthenticationType.PasswordEncrypted),
             username = "incoming_username",
         ),
-        outgoingServerSettings = SmtpServerSettings(
+        outgoingServerSettings = DefaultOutgoingServerSettings(
             hostname = "outgoing.example.com".toHostname(),
             port = 456.toPort(),
             connectionSecurity = ConnectionSecurity.TLS,

@@ -5,7 +5,7 @@ import app.k9mail.autodiscovery.api.ConnectionSecurity
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.feature.account.common.domain.entity.MailConnectionSecurity
 import assertk.assertFailure
 import assertk.assertThat
@@ -64,7 +64,7 @@ class AutoDiscoveryMapperKtTest {
 
     @Test
     fun `should map OutgoingServerSettings to ServerSettings`() {
-        val outgoingServerSettings = SmtpServerSettings(
+        val outgoingServerSettings = DefaultOutgoingServerSettings(
             hostname = Hostname("smtp.example.org"),
             port = Port(587),
             connectionSecurity = ConnectionSecurity.StartTLS,

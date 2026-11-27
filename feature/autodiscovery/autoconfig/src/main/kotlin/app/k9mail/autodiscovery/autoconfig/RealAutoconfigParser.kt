@@ -10,7 +10,7 @@ import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import java.io.InputStream
 import java.io.InputStreamReader
 import net.thunderbird.core.common.mail.EmailAddress
@@ -331,7 +331,7 @@ private class ClientConfigParser(
         connectionSecurity: ConnectionSecurity,
         authenticationTypes: List<AuthenticationType>,
         username: String,
-    ): SmtpServerSettings {
-        return SmtpServerSettings(hostname, port, connectionSecurity, authenticationTypes, username)
+    ): DefaultOutgoingServerSettings {
+        return DefaultOutgoingServerSettings(hostname, port, connectionSecurity, authenticationTypes, username)
     }
 }

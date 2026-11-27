@@ -6,7 +6,7 @@ import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.ConnectionSecurity.StartTLS
 import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import net.thunderbird.core.common.mail.EmailAddress
 import net.thunderbird.core.common.net.toHostname
 import net.thunderbird.core.common.net.toPort
@@ -45,7 +45,7 @@ internal class MockAutoconfigFetcher : AutoconfigFetcher {
                 authenticationTypes = listOf(PasswordCleartext),
                 username = "irrelevant@domain.example",
             ),
-            outgoingServerSettings = SmtpServerSettings(
+            outgoingServerSettings = DefaultOutgoingServerSettings(
                 hostname = "smtp.domain.example".toHostname(),
                 port = 465.toPort(),
                 connectionSecurity = TLS,
@@ -63,7 +63,7 @@ internal class MockAutoconfigFetcher : AutoconfigFetcher {
                 authenticationTypes = listOf(PasswordEncrypted),
                 username = "irrelevant@company.example",
             ),
-            outgoingServerSettings = SmtpServerSettings(
+            outgoingServerSettings = DefaultOutgoingServerSettings(
                 hostname = "smtp.company.example".toHostname(),
                 port = 587.toPort(),
                 connectionSecurity = StartTLS,

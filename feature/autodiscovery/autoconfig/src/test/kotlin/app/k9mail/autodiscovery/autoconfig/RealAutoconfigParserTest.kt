@@ -5,7 +5,7 @@ import app.k9mail.autodiscovery.api.AuthenticationType.PasswordCleartext
 import app.k9mail.autodiscovery.api.ConnectionSecurity.StartTLS
 import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.autodiscovery.autoconfig.AutoconfigParserResult.ParserError
 import app.k9mail.autodiscovery.autoconfig.AutoconfigParserResult.Settings
 import assertk.assertThat
@@ -108,7 +108,7 @@ class RealAutoconfigParserTest {
                     ),
                 ),
                 outgoingServerSettings = listOf(
-                    SmtpServerSettings(
+                    DefaultOutgoingServerSettings(
                         hostname = "smtp.domain.example".toHostname(),
                         port = 587.toPort(),
                         connectionSecurity = StartTLS,
@@ -138,7 +138,7 @@ class RealAutoconfigParserTest {
                     ),
                 ),
                 outgoingServerSettings = listOf(
-                    SmtpServerSettings(
+                    DefaultOutgoingServerSettings(
                         hostname = "smtp.gmail.com".toHostname(),
                         port = 465.toPort(),
                         connectionSecurity = TLS,
@@ -178,14 +178,14 @@ class RealAutoconfigParserTest {
                     ),
                 ),
                 outgoingServerSettings = listOf(
-                    SmtpServerSettings(
+                    DefaultOutgoingServerSettings(
                         hostname = "smtp.domain.example".toHostname(),
                         port = 465.toPort(),
                         connectionSecurity = TLS,
                         authenticationTypes = listOf(PasswordCleartext),
                         username = "user@domain.example",
                     ),
-                    SmtpServerSettings(
+                    DefaultOutgoingServerSettings(
                         hostname = "smtp.domain.example".toHostname(),
                         port = 587.toPort(),
                         connectionSecurity = StartTLS,
@@ -220,7 +220,7 @@ class RealAutoconfigParserTest {
                     ),
                 ),
                 outgoingServerSettings = listOf(
-                    SmtpServerSettings(
+                    DefaultOutgoingServerSettings(
                         hostname = "user.outgoing.domain.example".toHostname(),
                         port = 587.toPort(),
                         connectionSecurity = StartTLS,
@@ -286,7 +286,7 @@ class RealAutoconfigParserTest {
 
         assertThat(result).isInstanceOf<Settings>()
             .prop(Settings::outgoingServerSettings).containsExactly(
-                SmtpServerSettings(
+                DefaultOutgoingServerSettings(
                     hostname = "smtp.domain.example".toHostname(),
                     port = 587.toPort(),
                     connectionSecurity = StartTLS,

@@ -2,7 +2,7 @@ package app.k9mail.feature.account.setup.ui.autodiscovery
 
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.feature.account.common.domain.entity.AccountState
 import app.k9mail.feature.account.common.domain.entity.AuthenticationType
 import app.k9mail.feature.account.common.domain.entity.IncomingProtocolType
@@ -189,7 +189,7 @@ class AccountAutoDiscoveryStateMapperKtTest {
                     authenticationTypes = listOf(AUTO_DISCOVERY_AUTHENTICATION),
                     username = AUTO_DISCOVERY_USERNAME,
                 ),
-                outgoingServerSettings = SmtpServerSettings(
+                outgoingServerSettings = DefaultOutgoingServerSettings(
                     hostname = AUTO_DISCOVERY_HOSTNAME,
                     port = AUTO_DISCOVERY_PORT_SMTP,
                     connectionSecurity = AUTO_DISCOVERY_SECURITY,
@@ -209,7 +209,7 @@ class AccountAutoDiscoveryStateMapperKtTest {
                     username = "",
                 ),
                 outgoingServerSettings = (
-                    AUTO_DISCOVERY_STATE.autoDiscoverySettings.outgoingServerSettings as SmtpServerSettings
+                    AUTO_DISCOVERY_STATE.autoDiscoverySettings.outgoingServerSettings as DefaultOutgoingServerSettings
                     ).copy(
                     username = "",
                 ),

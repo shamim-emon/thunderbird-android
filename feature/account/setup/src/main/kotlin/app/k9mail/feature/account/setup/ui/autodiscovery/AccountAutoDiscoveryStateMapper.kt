@@ -1,7 +1,7 @@
 package app.k9mail.feature.account.setup.ui.autodiscovery
 
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.feature.account.common.domain.entity.AccountState
 import app.k9mail.feature.account.setup.domain.entity.toAuthenticationType
 import app.k9mail.feature.account.setup.domain.entity.toConnectionSecurity
@@ -49,7 +49,7 @@ internal fun AccountAutoDiscoveryContract.State.toIncomingConfigState(): Incomin
 }
 
 internal fun AccountAutoDiscoveryContract.State.toOutgoingConfigState(): OutgoingServerSettingsContract.State {
-    val outgoingSettings = autoDiscoverySettings?.outgoingServerSettings as? SmtpServerSettings?
+    val outgoingSettings = autoDiscoverySettings?.outgoingServerSettings as? DefaultOutgoingServerSettings?
     return if (outgoingSettings == null) {
         OutgoingServerSettingsContract.State(
             username = StringInputField(value = emailAddress.value),

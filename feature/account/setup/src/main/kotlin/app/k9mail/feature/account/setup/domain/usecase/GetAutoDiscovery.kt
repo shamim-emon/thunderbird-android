@@ -4,7 +4,7 @@ import app.k9mail.autodiscovery.api.AuthenticationType
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.AutoDiscoveryService
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.autodiscovery.demo.DemoServerSettings
 import app.k9mail.feature.account.setup.domain.DomainContract
 import net.thunderbird.core.common.mail.toUserEmailAddress
@@ -32,13 +32,13 @@ internal class GetAutoDiscovery(
 
     private fun validateOAuthSupport(settings: AutoDiscoveryResult.Settings): AutoDiscoveryResult {
         if (settings.incomingServerSettings !is DefaultIncomingServerSettings ||
-            settings.outgoingServerSettings !is SmtpServerSettings
+            settings.outgoingServerSettings !is DefaultOutgoingServerSettings
         ) {
             return AutoDiscoveryResult.NoUsableSettingsFound
         }
 
         val incomingServerSettings = settings.incomingServerSettings as DefaultIncomingServerSettings
-        val outgoingServerSettings = settings.outgoingServerSettings as SmtpServerSettings
+        val outgoingServerSettings = settings.outgoingServerSettings as DefaultOutgoingServerSettings
 
         val incomingAuthenticationTypes = cleanAuthenticationTypes(
             authenticationTypes = incomingServerSettings.authenticationTypes,

@@ -7,7 +7,7 @@ import app.k9mail.autodiscovery.api.AutoDiscoveryRunnable
 import app.k9mail.autodiscovery.api.ConnectionSecurity.StartTLS
 import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
-import app.k9mail.autodiscovery.api.SmtpServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
@@ -148,7 +148,7 @@ class PriorityParallelRunnerTest {
                 authenticationTypes = listOf(PasswordCleartext),
                 username = "user@domain.example",
             ),
-            SmtpServerSettings(
+            DefaultOutgoingServerSettings(
                 hostname = "smtp.domain.example".toHostname(),
                 port = 587.toPort(),
                 connectionSecurity = StartTLS,
@@ -167,7 +167,7 @@ class PriorityParallelRunnerTest {
                 authenticationTypes = listOf(PasswordCleartext),
                 username = "user@domain.example",
             ),
-            SmtpServerSettings(
+            DefaultOutgoingServerSettings(
                 hostname = "smtp.domain.example".toHostname(),
                 port = 465.toPort(),
                 connectionSecurity = TLS,
