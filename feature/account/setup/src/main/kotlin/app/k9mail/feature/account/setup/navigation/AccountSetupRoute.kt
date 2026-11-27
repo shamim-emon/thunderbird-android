@@ -24,7 +24,7 @@ sealed interface AccountSetupRoute : Route {
         override fun route(): String = "$basePath/thundermail-sign-in"
     }
 
-    data object ThundermailScanQrCode : app.k9mail.feature.account.setup.navigation.AccountSetupRoute {
+    data object ThundermailScanQrCodeRoute : app.k9mail.feature.account.setup.navigation.AccountSetupRoute {
         override val basePath: String = ACCOUNT_SETUP_BASE_PATH
 
         override fun route(): String = "$basePath/thundermail-scan-qr-code"

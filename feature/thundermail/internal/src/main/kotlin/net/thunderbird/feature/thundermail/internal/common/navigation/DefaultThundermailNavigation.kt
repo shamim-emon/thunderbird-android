@@ -54,7 +54,7 @@ class DefaultThundermailNavigation(
                                 ),
                             )
 
-                            AccountSetupRoute.ThundermailScanQrCode -> onFinish(ThundermailRoute.ScanQrCode)
+                            AccountSetupRoute.ThundermailScanQrCodeRoute -> onFinish(ThundermailRoute.ScanQrCode)
 
                             AccountSetupRoute.ThundermailSignInRoute -> onFinish(ThundermailRoute.SignInWithThundermail)
                         }
@@ -108,7 +108,7 @@ class DefaultThundermailNavigation(
                             ),
                         )
 
-                        AccountSetupRoute.ThundermailScanQrCode -> onFinish(ThundermailRoute.ScanQrCode)
+                        AccountSetupRoute.ThundermailScanQrCodeRoute -> onFinish(ThundermailRoute.ScanQrCode)
 
                         AccountSetupRoute.ThundermailSignInRoute -> onFinish(ThundermailRoute.SignInWithThundermail)
                     }

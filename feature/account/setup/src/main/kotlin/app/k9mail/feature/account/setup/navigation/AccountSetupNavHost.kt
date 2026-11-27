@@ -71,7 +71,7 @@ fun AccountSetupNavHost(
                 },
                 onBack = onBack,
                 onThundermailClick = { onFinish(AccountSetupRoute.ThundermailSignInRoute) },
-                onScanQrCodeClick = { onFinish(AccountSetupRoute.ThundermailScanQrCode) },
+                onScanQrCodeClick = { onFinish(AccountSetupRoute.ThundermailScanQrCodeRoute) },
                 viewModel = koinViewModel<AccountAutoDiscoveryViewModel>(),
                 brandNameProvider = koinInject(),
             )

@@ -67,7 +67,7 @@ fun FeatureLauncherNavHost(
                         activity.finish()
                     }
 
-                    is OnboardingRoute.ThundermailScanQrCode ->
+                    is OnboardingRoute.ThundermailScanQrCodeRoute ->
                         navController.navigate(ThundermailRoute.ScanQrCode)
 
                     is OnboardingRoute.ThundermailSignInRoute ->
@@ -95,7 +95,7 @@ fun FeatureLauncherNavHost(
                         messageListLauncher.launch(it.accountId)
                     }
 
-                    is AccountSetupRoute.ThundermailScanQrCode ->
+                    is AccountSetupRoute.ThundermailScanQrCodeRoute ->
                         navController.navigate(ThundermailRoute.ScanQrCode)
 
                     is AccountSetupRoute.ThundermailSignInRoute ->
