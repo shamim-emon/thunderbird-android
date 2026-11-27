@@ -11,7 +11,7 @@ private const val TAG = "DefaultConnectivityManager"
 internal class DefaultConnectivityManager(
     private val systemConnectivityManager: SystemConnectivityManager,
     private val logger: Logger,
-) : ConnectivityManagerBase() {
+) : BaseConnectivityManager() {
     private var isRunning = false
     private var isNetworkAvailable: Boolean? = null
 

@@ -2,7 +2,7 @@ package net.thunderbird.core.android.network
 
 import java.util.concurrent.CopyOnWriteArraySet
 
-internal abstract class ConnectivityManagerBase : ConnectivityManager {
+internal abstract class BaseConnectivityManager : ConnectivityManager {
     private val listeners = CopyOnWriteArraySet<ConnectivityChangeListener>()
 
     @Synchronized
