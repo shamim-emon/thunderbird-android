@@ -73,7 +73,7 @@ fun OnboardingNavHost(
         composable(route = NESTED_NAVIGATION_ROUTE_MIGRATION) {
             onboardingMigrationManager.OnboardingMigrationScreen(
                 onQrCodeScan = { navController.navigateToSettingsImportQrCode() },
-                onThundermailClick = { onFinish(OnboardingRoute.ThundermailSignIn) },
+                onThundermailClick = { onFinish(OnboardingRoute.ThundermailSignInRoute) },
                 onAddAccount = { navController.navigateToAccountSetup() },
                 onImport = { navController.navigateToSettingsImport() },
             )
@@ -90,7 +90,7 @@ fun OnboardingNavHost(
 
                         AccountSetupRoute.ThundermailScanQrCode -> onFinish(OnboardingRoute.ThundermailScanQrCode)
 
-                        AccountSetupRoute.ThundermailSignIn -> onFinish(OnboardingRoute.ThundermailSignIn)
+                        AccountSetupRoute.ThundermailSignInRoute -> onFinish(OnboardingRoute.ThundermailSignInRoute)
                     }
                 },
                 skipToIncomingValidation = false,

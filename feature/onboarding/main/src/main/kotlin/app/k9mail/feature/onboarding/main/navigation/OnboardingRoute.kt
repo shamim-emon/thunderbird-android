@@ -18,7 +18,7 @@ interface OnboardingRoute : Route {
         }
     }
 
-    data object ThundermailSignIn : OnboardingRoute {
+    data object ThundermailSignInRoute : OnboardingRoute {
         override val basePath: String = ONBOARDING_BASE_PATH
 
         override fun route(): String = "$basePath/thundermail-sign-in"

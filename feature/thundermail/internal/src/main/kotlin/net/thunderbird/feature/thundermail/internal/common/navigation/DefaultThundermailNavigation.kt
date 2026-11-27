@@ -56,7 +56,7 @@ class DefaultThundermailNavigation(
 
                             AccountSetupRoute.ThundermailScanQrCode -> onFinish(ThundermailRoute.ScanQrCode)
 
-                            AccountSetupRoute.ThundermailSignIn -> onFinish(ThundermailRoute.SignInWithThundermail)
+                            AccountSetupRoute.ThundermailSignInRoute -> onFinish(ThundermailRoute.SignInWithThundermail)
                         }
                     },
                     skipToIncomingValidation = true,
@@ -110,7 +110,7 @@ class DefaultThundermailNavigation(
 
                         AccountSetupRoute.ThundermailScanQrCode -> onFinish(ThundermailRoute.ScanQrCode)
 
-                        AccountSetupRoute.ThundermailSignIn -> onFinish(ThundermailRoute.SignInWithThundermail)
+                        AccountSetupRoute.ThundermailSignInRoute -> onFinish(ThundermailRoute.SignInWithThundermail)
                     }
                 },
                 skipToIncomingValidation = false,
