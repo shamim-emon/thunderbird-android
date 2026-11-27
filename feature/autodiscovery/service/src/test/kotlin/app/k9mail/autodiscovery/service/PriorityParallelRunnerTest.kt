@@ -6,7 +6,7 @@ import app.k9mail.autodiscovery.api.AutoDiscoveryResult.NoUsableSettingsFound
 import app.k9mail.autodiscovery.api.AutoDiscoveryRunnable
 import app.k9mail.autodiscovery.api.ConnectionSecurity.StartTLS
 import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 import assertk.assertThat
 import assertk.assertions.isEqualTo
@@ -141,7 +141,7 @@ class PriorityParallelRunnerTest {
         private val NO_DISCOVERY_RESULT: AutoDiscoveryResult = NoUsableSettingsFound
 
         private val DISCOVERY_RESULT_ONE = AutoDiscoveryResult.Settings(
-            ImapServerSettings(
+            DefaultIncomingServerSettings(
                 hostname = "imap.domain.example".toHostname(),
                 port = 993.toPort(),
                 connectionSecurity = TLS,
@@ -160,7 +160,7 @@ class PriorityParallelRunnerTest {
         )
 
         private val DISCOVERY_RESULT_TWO = AutoDiscoveryResult.Settings(
-            ImapServerSettings(
+            DefaultIncomingServerSettings(
                 hostname = "imap.domain.example".toHostname(),
                 port = 143.toPort(),
                 connectionSecurity = StartTLS,

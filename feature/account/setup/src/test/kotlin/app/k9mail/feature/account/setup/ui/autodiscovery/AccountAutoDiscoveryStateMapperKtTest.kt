@@ -1,7 +1,7 @@
 package app.k9mail.feature.account.setup.ui.autodiscovery
 
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 import app.k9mail.feature.account.common.domain.entity.AccountState
 import app.k9mail.feature.account.common.domain.entity.AuthenticationType
@@ -182,7 +182,7 @@ class AccountAutoDiscoveryStateMapperKtTest {
 
         val AUTO_DISCOVERY_STATE = EMAIL_PASSWORD_STATE.copy(
             autoDiscoverySettings = AutoDiscoveryResult.Settings(
-                incomingServerSettings = ImapServerSettings(
+                incomingServerSettings = DefaultIncomingServerSettings(
                     hostname = AUTO_DISCOVERY_HOSTNAME,
                     port = AUTO_DISCOVERY_PORT_IMAP,
                     connectionSecurity = AUTO_DISCOVERY_SECURITY,
@@ -204,7 +204,7 @@ class AccountAutoDiscoveryStateMapperKtTest {
         val AUTO_DISCOVERY_STATE_USERNAME_EMPTY = AUTO_DISCOVERY_STATE.copy(
             autoDiscoverySettings = AUTO_DISCOVERY_STATE.autoDiscoverySettings?.copy(
                 incomingServerSettings = (
-                    AUTO_DISCOVERY_STATE.autoDiscoverySettings.incomingServerSettings as ImapServerSettings
+                    AUTO_DISCOVERY_STATE.autoDiscoverySettings.incomingServerSettings as DefaultIncomingServerSettings
                     ).copy(
                     username = "",
                 ),

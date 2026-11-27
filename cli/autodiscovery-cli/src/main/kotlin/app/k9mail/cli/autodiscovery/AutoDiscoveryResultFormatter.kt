@@ -1,12 +1,12 @@
 package app.k9mail.cli.autodiscovery
 
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult.Settings
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 
 internal class AutoDiscoveryResultFormatter(private val echo: (String) -> Unit) {
     fun output(settings: Settings) {
-        val incomingServer = requireNotNull(settings.incomingServerSettings as? ImapServerSettings)
+        val incomingServer = requireNotNull(settings.incomingServerSettings as? DefaultIncomingServerSettings)
         val outgoingServer = requireNotNull(settings.outgoingServerSettings as? SmtpServerSettings)
 
         echo("------------------------------")

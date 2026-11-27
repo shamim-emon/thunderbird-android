@@ -4,7 +4,7 @@ import app.k9mail.autodiscovery.api.AuthenticationType
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.AutoDiscoveryService
 import app.k9mail.autodiscovery.api.ConnectionSecurity
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
@@ -116,7 +116,7 @@ class GetAutoDiscoveryTest {
             .isInstanceOf<AutoDiscoveryResult.Settings>()
             .isEqualTo(
                 SETTINGS_WITH_OAUTH.copy(
-                    incomingServerSettings = (SETTINGS_WITH_OAUTH.incomingServerSettings as ImapServerSettings).copy(
+                    incomingServerSettings = (SETTINGS_WITH_OAUTH.incomingServerSettings as DefaultIncomingServerSettings).copy(
                         authenticationTypes = listOf(AuthenticationType.PasswordCleartext),
                     ),
                     outgoingServerSettings = (SETTINGS_WITH_OAUTH.outgoingServerSettings as SmtpServerSettings).copy(
@@ -143,7 +143,7 @@ class GetAutoDiscoveryTest {
 
     private companion object {
         private val SETTINGS_WITH_OAUTH = AutoDiscoveryResult.Settings(
-            incomingServerSettings = ImapServerSettings(
+            incomingServerSettings = DefaultIncomingServerSettings(
                 hostname = "imap.example.com".toHostname(),
                 port = 993.toPort(),
                 connectionSecurity = ConnectionSecurity.TLS,
@@ -175,7 +175,7 @@ class GetAutoDiscoveryTest {
         )
 
         private val SETTINGS_WITH_UNSUPPORTED_OUTGOING_SERVER = AutoDiscoveryResult.Settings(
-            incomingServerSettings = ImapServerSettings(
+            incomingServerSettings = DefaultIncomingServerSettings(
                 hostname = "imap.example.com".toHostname(),
                 port = 993.toPort(),
                 connectionSecurity = ConnectionSecurity.TLS,
@@ -188,7 +188,7 @@ class GetAutoDiscoveryTest {
         )
 
         private val SETTINGS_WITH_PASSWORD = AutoDiscoveryResult.Settings(
-            incomingServerSettings = ImapServerSettings(
+            incomingServerSettings = DefaultIncomingServerSettings(
                 hostname = "imap.example.com".toHostname(),
                 port = 993.toPort(),
                 connectionSecurity = ConnectionSecurity.TLS,

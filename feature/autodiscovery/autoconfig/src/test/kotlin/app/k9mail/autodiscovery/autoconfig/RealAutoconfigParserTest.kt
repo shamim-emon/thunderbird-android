@@ -4,7 +4,7 @@ import app.k9mail.autodiscovery.api.AuthenticationType.OAuth2
 import app.k9mail.autodiscovery.api.AuthenticationType.PasswordCleartext
 import app.k9mail.autodiscovery.api.ConnectionSecurity.StartTLS
 import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 import app.k9mail.autodiscovery.autoconfig.AutoconfigParserResult.ParserError
 import app.k9mail.autodiscovery.autoconfig.AutoconfigParserResult.Settings
@@ -99,7 +99,7 @@ class RealAutoconfigParserTest {
         assertThat(result).isNotNull().isEqualTo(
             Settings(
                 incomingServerSettings = listOf(
-                    ImapServerSettings(
+                    DefaultIncomingServerSettings(
                         hostname = "imap.domain.example".toHostname(),
                         port = 993.toPort(),
                         connectionSecurity = TLS,
@@ -129,7 +129,7 @@ class RealAutoconfigParserTest {
         assertThat(result).isNotNull().isEqualTo(
             Settings(
                 incomingServerSettings = listOf(
-                    ImapServerSettings(
+                    DefaultIncomingServerSettings(
                         hostname = "imap.gmail.com".toHostname(),
                         port = 993.toPort(),
                         connectionSecurity = TLS,
@@ -162,14 +162,14 @@ class RealAutoconfigParserTest {
         assertThat(result).isNotNull().isEqualTo(
             Settings(
                 incomingServerSettings = listOf(
-                    ImapServerSettings(
+                    DefaultIncomingServerSettings(
                         hostname = "imap.domain.example".toHostname(),
                         port = 143.toPort(),
                         connectionSecurity = StartTLS,
                         authenticationTypes = listOf(PasswordCleartext),
                         username = "user@domain.example",
                     ),
-                    ImapServerSettings(
+                    DefaultIncomingServerSettings(
                         hostname = "imap.domain.example".toHostname(),
                         port = 993.toPort(),
                         connectionSecurity = TLS,
@@ -211,7 +211,7 @@ class RealAutoconfigParserTest {
         assertThat(result).isNotNull().isEqualTo(
             Settings(
                 incomingServerSettings = listOf(
-                    ImapServerSettings(
+                    DefaultIncomingServerSettings(
                         hostname = "user.domain.example".toHostname(),
                         port = 993.toPort(),
                         connectionSecurity = TLS,
@@ -246,7 +246,7 @@ class RealAutoconfigParserTest {
 
         assertThat(result).isInstanceOf<Settings>()
             .prop(Settings::incomingServerSettings).containsExactly(
-                ImapServerSettings(
+                DefaultIncomingServerSettings(
                     hostname = "imap.domain.example".toHostname(),
                     port = 993.toPort(),
                     connectionSecurity = TLS,
@@ -266,7 +266,7 @@ class RealAutoconfigParserTest {
 
         assertThat(result).isInstanceOf<Settings>()
             .prop(Settings::incomingServerSettings).containsExactly(
-                ImapServerSettings(
+                DefaultIncomingServerSettings(
                     hostname = "imap.domain.example".toHostname(),
                     port = 993.toPort(),
                     connectionSecurity = TLS,
@@ -306,7 +306,7 @@ class RealAutoconfigParserTest {
 
         assertThat(result).isInstanceOf<Settings>()
             .prop(Settings::incomingServerSettings).containsExactly(
-                ImapServerSettings(
+                DefaultIncomingServerSettings(
                     hostname = "imap.domain.example".toHostname(),
                     port = 993.toPort(),
                     connectionSecurity = TLS,

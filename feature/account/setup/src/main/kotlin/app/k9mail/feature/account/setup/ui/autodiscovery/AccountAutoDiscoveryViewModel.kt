@@ -2,7 +2,7 @@ package app.k9mail.feature.account.setup.ui.autodiscovery
 
 import androidx.lifecycle.viewModelScope
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.demo.DemoServerSettings
 import app.k9mail.feature.account.common.domain.AccountDomainContract
@@ -173,13 +173,13 @@ internal class AccountAutoDiscoveryViewModel(
             return
         }
 
-        val imapServerSettings = settings.incomingServerSettings as ImapServerSettings
-        val isOAuth = imapServerSettings.authenticationTypes.first() == AutoDiscoveryAuthenticationType.OAuth2
+        val defaultIncomingServerSettings = settings.incomingServerSettings as DefaultIncomingServerSettings
+        val isOAuth = defaultIncomingServerSettings.authenticationTypes.first() == AutoDiscoveryAuthenticationType.OAuth2
 
         if (isOAuth) {
             oAuthViewModel.initState(
                 AccountOAuthContract.State(
-                    hostname = imapServerSettings.hostname.value,
+                    hostname = defaultIncomingServerSettings.hostname.value,
                     emailAddress = state.value.emailAddress.value,
                 ),
             )
@@ -292,7 +292,7 @@ internal class AccountAutoDiscoveryViewModel(
         isAutomaticConfig: Boolean,
         incomingServerSettings: IncomingServerSettings?,
     ): AutoDiscoveryUiResult {
-        val incomingProtocolType = if (incomingServerSettings is ImapServerSettings) {
+        val incomingProtocolType = if (incomingServerSettings is DefaultIncomingServerSettings) {
             IncomingProtocolType.IMAP
         } else {
             null

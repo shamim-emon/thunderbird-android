@@ -1,6 +1,6 @@
 package app.k9mail.feature.account.setup.domain
 
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
@@ -14,13 +14,13 @@ import com.fsck.k9.mail.store.imap.ImapStoreSettings
 
 fun IncomingServerSettings.toServerSettings(password: String?): ServerSettings {
     return when (this) {
-        is ImapServerSettings -> this.toImapServerSettings(password)
+        is DefaultIncomingServerSettings -> this.toImapServerSettings(password)
         is DemoServerSettings -> this.serverSettings
         else -> throw IllegalArgumentException("Unknown server settings type: $this")
     }
 }
 
-private fun ImapServerSettings.toImapServerSettings(password: String?): ServerSettings {
+private fun DefaultIncomingServerSettings.toImapServerSettings(password: String?): ServerSettings {
     return ServerSettings(
         type = "imap",
         host = hostname.value,

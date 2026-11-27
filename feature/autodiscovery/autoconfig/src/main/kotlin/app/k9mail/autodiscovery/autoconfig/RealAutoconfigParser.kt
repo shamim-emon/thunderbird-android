@@ -7,7 +7,7 @@ import app.k9mail.autodiscovery.api.AuthenticationType.PasswordEncrypted
 import app.k9mail.autodiscovery.api.ConnectionSecurity
 import app.k9mail.autodiscovery.api.ConnectionSecurity.StartTLS
 import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
@@ -321,8 +321,8 @@ private class ClientConfigParser(
         connectionSecurity: ConnectionSecurity,
         authenticationTypes: List<AuthenticationType>,
         username: String,
-    ): ImapServerSettings {
-        return ImapServerSettings(hostname, port, connectionSecurity, authenticationTypes, username)
+    ): DefaultIncomingServerSettings {
+        return DefaultIncomingServerSettings(hostname, port, connectionSecurity, authenticationTypes, username)
     }
 
     private fun createSmtpServerSettings(

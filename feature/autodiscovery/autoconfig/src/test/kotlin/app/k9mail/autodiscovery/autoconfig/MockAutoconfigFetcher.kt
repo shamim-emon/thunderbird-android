@@ -5,7 +5,7 @@ import app.k9mail.autodiscovery.api.AuthenticationType.PasswordEncrypted
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.ConnectionSecurity.StartTLS
 import app.k9mail.autodiscovery.api.ConnectionSecurity.TLS
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 import net.thunderbird.core.common.mail.EmailAddress
 import net.thunderbird.core.common.net.toHostname
@@ -38,7 +38,7 @@ internal class MockAutoconfigFetcher : AutoconfigFetcher {
 
     companion object {
         val RESULT_ONE = AutoDiscoveryResult.Settings(
-            incomingServerSettings = ImapServerSettings(
+            incomingServerSettings = DefaultIncomingServerSettings(
                 hostname = "imap.domain.example".toHostname(),
                 port = 993.toPort(),
                 connectionSecurity = TLS,
@@ -56,7 +56,7 @@ internal class MockAutoconfigFetcher : AutoconfigFetcher {
             source = "result 1",
         )
         val RESULT_TWO = AutoDiscoveryResult.Settings(
-            incomingServerSettings = ImapServerSettings(
+            incomingServerSettings = DefaultIncomingServerSettings(
                 hostname = "imap.company.example".toHostname(),
                 port = 143.toPort(),
                 connectionSecurity = StartTLS,

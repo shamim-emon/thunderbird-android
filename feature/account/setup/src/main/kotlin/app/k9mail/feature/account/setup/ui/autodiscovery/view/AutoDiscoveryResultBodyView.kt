@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 import app.k9mail.feature.account.setup.R
 import app.k9mail.feature.account.setup.ui.autodiscovery.AccountSetupTestTags
@@ -44,7 +44,7 @@ internal fun AutoDiscoveryResultBodyView(
         }
 
         val incomingServerSettings = settings.incomingServerSettings
-        if (incomingServerSettings is ImapServerSettings) {
+        if (incomingServerSettings is DefaultIncomingServerSettings) {
             Spacer(modifier = Modifier.height(BoltTheme.sizes.smaller))
             AutoDiscoveryServerSettingsView(
                 protocolName = "IMAP",

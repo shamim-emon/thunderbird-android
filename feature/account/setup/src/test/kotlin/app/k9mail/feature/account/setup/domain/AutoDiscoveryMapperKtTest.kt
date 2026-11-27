@@ -2,7 +2,7 @@ package app.k9mail.feature.account.setup.domain
 
 import app.k9mail.autodiscovery.api.AuthenticationType
 import app.k9mail.autodiscovery.api.ConnectionSecurity
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
@@ -22,7 +22,7 @@ class AutoDiscoveryMapperKtTest {
 
     @Test
     fun `should map IncomingServerSettings to ServerSettings`() {
-        val incomingServerSettings = ImapServerSettings(
+        val incomingServerSettings = DefaultIncomingServerSettings(
             hostname = Hostname("imap.example.org"),
             port = Port(993),
             connectionSecurity = ConnectionSecurity.TLS,

@@ -1,6 +1,6 @@
 package app.k9mail.feature.account.setup.ui.autodiscovery
 
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 import app.k9mail.feature.account.common.domain.entity.AccountState
 import app.k9mail.feature.account.setup.domain.entity.toAuthenticationType
@@ -25,7 +25,7 @@ internal fun AccountAutoDiscoveryContract.State.toAccountState(): AccountState {
 }
 
 internal fun AccountAutoDiscoveryContract.State.toIncomingConfigState(): IncomingServerSettingsContract.State {
-    val incomingSettings = autoDiscoverySettings?.incomingServerSettings as? ImapServerSettings?
+    val incomingSettings = autoDiscoverySettings?.incomingServerSettings as? DefaultIncomingServerSettings?
     return if (incomingSettings == null) {
         IncomingServerSettingsContract.State(
             username = StringInputField(value = emailAddress.value),

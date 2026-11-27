@@ -3,7 +3,7 @@ package app.k9mail.feature.account.setup.domain.usecase
 import app.k9mail.autodiscovery.api.AuthenticationType
 import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.AutoDiscoveryService
-import app.k9mail.autodiscovery.api.ImapServerSettings
+import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
 import app.k9mail.autodiscovery.api.SmtpServerSettings
 import app.k9mail.autodiscovery.demo.DemoServerSettings
 import app.k9mail.feature.account.setup.domain.DomainContract
@@ -31,13 +31,13 @@ internal class GetAutoDiscovery(
     }
 
     private fun validateOAuthSupport(settings: AutoDiscoveryResult.Settings): AutoDiscoveryResult {
-        if (settings.incomingServerSettings !is ImapServerSettings ||
+        if (settings.incomingServerSettings !is DefaultIncomingServerSettings ||
             settings.outgoingServerSettings !is SmtpServerSettings
         ) {
             return AutoDiscoveryResult.NoUsableSettingsFound
         }
 
-        val incomingServerSettings = settings.incomingServerSettings as ImapServerSettings
+        val incomingServerSettings = settings.incomingServerSettings as DefaultIncomingServerSettings
         val outgoingServerSettings = settings.outgoingServerSettings as SmtpServerSettings
 
         val incomingAuthenticationTypes = cleanAuthenticationTypes(
