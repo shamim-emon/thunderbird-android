@@ -179,7 +179,7 @@ fun AccountSetupNavHost(
 
         composable(route = NESTED_NAVIGATION_CREATE_ACCOUNT) {
             CreateAccountScreen(
-                onNext = { accountId -> onFinish(AccountSetupRoute.AccountSetup(accountId.toString())) },
+                onNext = { accountId -> onFinish(AccountSetupRoute.AccountSetupRoute(accountId.toString())) },
                 onBack = { navController.popBackStack() },
                 viewModel = koinViewModel<CreateAccountViewModel>(),
                 brandNameProvider = koinInject(),

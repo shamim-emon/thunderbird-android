@@ -84,7 +84,7 @@ fun OnboardingNavHost(
                 onBack = { navController.popBackStack() },
                 onFinish = { route: AccountSetupRoute ->
                     when (route) {
-                        is AccountSetupRoute.AccountSetup -> {
+                        is AccountSetupRoute.AccountSetupRoute -> {
                             navController.navigateToPermissions()
                         }
 

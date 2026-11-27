@@ -91,7 +91,7 @@ fun FeatureLauncherNavHost(
             onBack = onBack,
             onFinish = {
                 when (it) {
-                    is AccountSetupRoute.AccountSetup -> {
+                    is AccountSetupRoute.AccountSetupRoute -> {
                         messageListLauncher.launch(it.accountId)
                     }
 

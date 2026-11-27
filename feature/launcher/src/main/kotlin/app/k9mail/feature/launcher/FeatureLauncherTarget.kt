@@ -27,7 +27,7 @@ sealed class FeatureLauncherTarget(
     )
 
     data object AccountSetup : FeatureLauncherTarget(
-        deepLinkUri = AccountSetupRoute.AccountSetup().route().toUri(),
+        deepLinkUri = AccountSetupRoute.AccountSetupRoute().route().toUri(),
     )
 
     data class AccountSettings(val accountId: AccountId) : FeatureLauncherTarget(

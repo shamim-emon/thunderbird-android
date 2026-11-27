@@ -6,9 +6,9 @@ import net.thunderbird.core.ui.navigation.Route
 sealed interface AccountSetupRoute : Route {
 
     @Serializable
-    data class AccountSetup(
+    data class AccountSetupRoute(
         val accountId: String? = null,
-    ) : AccountSetupRoute {
+    ) : app.k9mail.feature.account.setup.navigation.AccountSetupRoute {
         override val basePath: String = BASE_PATH
 
         override fun route(): String = basePath
@@ -18,13 +18,13 @@ sealed interface AccountSetupRoute : Route {
         }
     }
 
-    data object ThundermailSignIn : AccountSetupRoute {
+    data object ThundermailSignIn : app.k9mail.feature.account.setup.navigation.AccountSetupRoute {
         override val basePath: String = ACCOUNT_SETUP_BASE_PATH
 
         override fun route(): String = "$basePath/thundermail-sign-in"
     }
 
-    data object ThundermailScanQrCode : AccountSetupRoute {
+    data object ThundermailScanQrCode : app.k9mail.feature.account.setup.navigation.AccountSetupRoute {
         override val basePath: String = ACCOUNT_SETUP_BASE_PATH
 
         override fun route(): String = "$basePath/thundermail-scan-qr-code"

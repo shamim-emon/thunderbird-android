@@ -46,10 +46,10 @@ class DefaultThundermailNavigation(
                     onBack = onBack,
                     onFinish = { route: AccountSetupRoute ->
                         when (route) {
-                            is AccountSetupRoute.AccountSetup -> onFinish(
+                            is AccountSetupRoute.AccountSetupRoute -> onFinish(
                                 ThundermailRoute.Permissions(
                                     requireNotNull(route.accountId) {
-                                        "Account ID must not be null when navigating to AccountSetupRoute.AccountSetup"
+                                        "Account ID must not be null when navigating to AccountSetupRoute.AccountSetupRoute"
                                     },
                                 ),
                             )
@@ -99,7 +99,7 @@ class DefaultThundermailNavigation(
                 onBack = onBack,
                 onFinish = { route: AccountSetupRoute ->
                     when (route) {
-                        is AccountSetupRoute.AccountSetup -> onFinish(
+                        is AccountSetupRoute.AccountSetupRoute -> onFinish(
                             ThundermailRoute.Permissions(
                                 accountId = requireNotNull(route.accountId) {
                                     "Something went wrong. We should have an account-id at this point. " +
