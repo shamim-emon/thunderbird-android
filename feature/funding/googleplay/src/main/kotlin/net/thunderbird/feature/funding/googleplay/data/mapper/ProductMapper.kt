@@ -15,7 +15,7 @@ import net.thunderbird.feature.funding.googleplay.domain.entity.OneTimeContribut
 import net.thunderbird.feature.funding.googleplay.domain.entity.PurchasedContribution
 import net.thunderbird.feature.funding.googleplay.domain.entity.RecurringContribution
 
-internal class ProductDetailsMapper : Mapper.Product {
+internal class ProductMapper : Mapper.Product {
 
     override fun mapToContribution(product: ProductDetails): Contribution {
         return when (product.productType) {

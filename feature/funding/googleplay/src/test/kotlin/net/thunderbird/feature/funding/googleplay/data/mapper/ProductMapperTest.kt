@@ -13,9 +13,9 @@ import net.thunderbird.feature.funding.googleplay.domain.entity.RecurringContrib
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 
-class ProductDetailsMapperTest {
+class ProductMapperTest {
 
-    private val testSubject = ProductDetailsMapper()
+    private val testSubject = ProductMapper()
 
     @Test
     fun `mapToOneTimeContribution returns OneTimeContribution when product type is INAPP`() {

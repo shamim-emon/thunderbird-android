@@ -8,7 +8,7 @@ import net.thunderbird.feature.funding.googleplay.data.local.configstore.Contrib
 import net.thunderbird.feature.funding.googleplay.data.local.configstore.ContributionConfigMigration
 import net.thunderbird.feature.funding.googleplay.data.local.configstore.ContributionConfigStore
 import net.thunderbird.feature.funding.googleplay.data.mapper.ContributionPurchaseMapper
-import net.thunderbird.feature.funding.googleplay.data.mapper.ProductDetailsMapper
+import net.thunderbird.feature.funding.googleplay.data.mapper.ProductMapper
 import net.thunderbird.feature.funding.googleplay.data.remote.RemoteContributionDataSource
 import net.thunderbird.feature.funding.googleplay.data.remote.bilingclient.BillingClient
 import net.thunderbird.feature.funding.googleplay.data.remote.bilingclient.BillingClientProvider
@@ -54,7 +54,7 @@ internal val fundingDataDiModule = module {
     }
 
     single<FundingDataContract.Mapper.Product> {
-        ProductDetailsMapper()
+        ProductMapper()
     }
 
     single<Remote.BillingClientProvider> {
