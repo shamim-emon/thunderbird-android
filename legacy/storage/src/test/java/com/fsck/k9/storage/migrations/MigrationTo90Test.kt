@@ -49,6 +49,7 @@ class MigrationTo90Test : KoinTest {
     private val database = createDatabaseVersion89()
     private val trustedSocketFactory: TrustedSocketFactory = mock()
     private val oAuth2TokenProviderFactory: OAuth2TokenProviderFactory = mock()
+    private lateinit var imapStore: ImapStore
 
     @get:Rule
     val koinTestRule = KoinTestRule.create {
@@ -56,6 +57,11 @@ class MigrationTo90Test : KoinTest {
             module {
                 single<TrustedSocketFactory> { trustedSocketFactory }
                 single<OAuth2TokenProviderFactory> { oAuth2TokenProviderFactory }
+                single<ImapStoreFactory> {
+                    ImapStoreFactory { _, _, _, _ ->
+                        imapStore
+                    }
+                }
                 single(named("ClientInfoAppName")) { "MigrationTo90" }
                 single(named("ClientInfoAppVersion")) { "1.0.0" }
             },
@@ -83,7 +89,7 @@ class MigrationTo90Test : KoinTest {
             serverIdPrefix = "INBOX",
             folderPathDelimiter = FOLDER_DEFAULT_PATH_DELIMITER,
         )
-        val imapStore = createImapStoreSpy()
+        imapStore = createImapStoreSpy()
         val incomingServerSettings = createIncomingServerSettings(
             pathPrefix = "",
             autoDetectNamespace = false,
@@ -120,7 +126,7 @@ class MigrationTo90Test : KoinTest {
             serverIdPrefix = "INBOX",
             folderPathDelimiter = FOLDER_DEFAULT_PATH_DELIMITER,
         )
-        val imapStore = createImapStoreSpy(
+        imapStore = createImapStoreSpy(
             imapPrefix = "",
         )
         val incomingServerSettings = createIncomingServerSettings()
@@ -153,7 +159,7 @@ class MigrationTo90Test : KoinTest {
         val prefix = "INBOX"
         val folderDelimiter = "."
         populateDatabase(serverIdPrefix = prefix, folderPathDelimiter = folderDelimiter)
-        val imapStore = createImapStoreSpy(
+        imapStore = createImapStoreSpy(
             imapPrefix = prefix,
             folderPathDelimiter = folderDelimiter,
         )
@@ -194,7 +200,7 @@ class MigrationTo90Test : KoinTest {
 
         database.createFolder("Local Only", isLocalOnly = true, serverId = localOnlyServerId)
 
-        val imapStore = createImapStoreSpy(
+        imapStore = createImapStoreSpy(
             imapPrefix = prefix,
             folderPathDelimiter = folderDelimiter,
         )
@@ -230,7 +236,7 @@ class MigrationTo90Test : KoinTest {
 
         database.createFolder("Outbox", isLocalOnly = true, serverId = outboxFolderServerId, type = "outbox")
 
-        val imapStore = createImapStoreSpy(
+        imapStore = createImapStoreSpy(
             imapPrefix = prefix,
             folderPathDelimiter = folderDelimiter,
         )
@@ -260,7 +266,7 @@ class MigrationTo90Test : KoinTest {
     fun `given a non-imap account - when running the migration - server_id must keep the same value`() {
         // Arrange
         populateDatabase()
-        val imapStore = createImapStoreSpy()
+        imapStore = createImapStoreSpy()
         val incomingServerSettings = createIncomingServerSettings(
             protocolType = Protocols.POP3,
         )
@@ -293,7 +299,7 @@ class MigrationTo90Test : KoinTest {
         // Arrange
         populateDatabase()
         val prefix = "INBOX."
-        val imapStore = createImapStoreSpy(
+        imapStore = createImapStoreSpy(
             imapPrefix = prefix,
             folderPathDelimiter = ".",
             authenticationFailedException = AuthenticationFailedException(message = "failed authenticate"),
@@ -329,7 +335,7 @@ class MigrationTo90Test : KoinTest {
         // Arrange
         populateDatabase()
         val prefix = "INBOX."
-        val imapStore = createImapStoreSpy(
+        imapStore = createImapStoreSpy(
             imapPrefix = prefix,
             folderPathDelimiter = ".",
             ioException = IOException("failed to fetch"),
@@ -415,11 +421,6 @@ class MigrationTo90Test : KoinTest {
             }
         }
     }
-
-    private fun createImapStoreFactory(imapStore: ImapStore = createImapStoreSpy()): ImapStoreFactory =
-        ImapStoreFactory { _, _, _, _ ->
-            imapStore
-        }
 
     private fun createDatabaseVersion89(): SQLiteDatabase = SQLiteDatabase.create(null).apply {
         execSQL(

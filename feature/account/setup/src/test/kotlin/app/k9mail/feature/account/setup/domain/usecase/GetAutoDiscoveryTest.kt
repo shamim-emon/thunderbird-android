@@ -5,9 +5,9 @@ import app.k9mail.autodiscovery.api.AutoDiscoveryResult
 import app.k9mail.autodiscovery.api.AutoDiscoveryService
 import app.k9mail.autodiscovery.api.ConnectionSecurity
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
-import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isInstanceOf
@@ -116,11 +116,20 @@ class GetAutoDiscoveryTest {
             .isInstanceOf<AutoDiscoveryResult.Settings>()
             .isEqualTo(
                 SETTINGS_WITH_OAUTH.copy(
-                    incomingServerSettings = (SETTINGS_WITH_OAUTH.incomingServerSettings as DefaultIncomingServerSettings).copy(
-                        authenticationTypes = listOf(AuthenticationType.PasswordCleartext),
-                    ),
-                    outgoingServerSettings = (SETTINGS_WITH_OAUTH.outgoingServerSettings as DefaultOutgoingServerSettings).copy(
-                        authenticationTypes = listOf(AuthenticationType.PasswordCleartext),
+                    incomingServerSettings = (
+                        SETTINGS_WITH_OAUTH.incomingServerSettings
+                            as DefaultIncomingServerSettings
+                        )
+                        .copy(
+                            authenticationTypes = listOf(AuthenticationType.PasswordCleartext),
+                        ),
+                    outgoingServerSettings = (
+                        SETTINGS_WITH_OAUTH.outgoingServerSettings
+                            as DefaultOutgoingServerSettings
+                        ).copy(
+                        authenticationTypes = listOf(
+                            AuthenticationType.PasswordCleartext,
+                        ),
                     ),
                 ),
             )
