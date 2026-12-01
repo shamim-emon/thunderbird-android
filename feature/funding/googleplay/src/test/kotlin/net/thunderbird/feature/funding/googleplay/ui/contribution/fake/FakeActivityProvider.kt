@@ -1,4 +1,4 @@
-package net.thunderbird.feature.funding.googleplay.ui.reminder
+package net.thunderbird.feature.funding.googleplay.ui.contribution.fake
 
 import androidx.appcompat.app.AppCompatActivity
 import net.thunderbird.core.android.common.activity.ActivityProvider

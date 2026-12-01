@@ -28,6 +28,9 @@ import net.thunderbird.feature.funding.common.api.FundingReminderContract
 import net.thunderbird.feature.funding.common.api.FundingReminderContract.Dialog
 import net.thunderbird.feature.funding.common.api.FundingReminderDialogState
 import net.thunderbird.feature.funding.common.ui.reminder.FundingReminder
+import net.thunderbird.feature.funding.googleplay.ui.contribution.fake.FakeActivityProvider
+import net.thunderbird.feature.funding.googleplay.ui.contribution.fake.FakeFragmentLifecycleObserver
+import net.thunderbird.feature.funding.googleplay.ui.contribution.fake.FakeFundingSettings
 import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock

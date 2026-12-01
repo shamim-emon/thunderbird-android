@@ -1,4 +1,4 @@
-package net.thunderbird.feature.funding.googleplay.ui.reminder
+package net.thunderbird.feature.funding.googleplay.ui.contribution.fake
 
 import net.thunderbird.feature.funding.api.FundingSettings
 
