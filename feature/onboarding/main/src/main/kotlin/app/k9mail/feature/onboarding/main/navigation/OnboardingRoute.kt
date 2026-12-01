@@ -30,7 +30,7 @@ interface OnboardingRoute : Route {
         override fun route(): String = "$basePath/thundermail-scan-qr-code"
     }
 
-    data object ThundermailAddAccount : OnboardingRoute {
+    data object ThundermailAddAccountRoute : OnboardingRoute {
         override val basePath: String = ONBOARDING_BASE_PATH
 
         override fun route(): String = "${ThundermailScanQrCodeRoute.basePath}/thundermail-add-account"
