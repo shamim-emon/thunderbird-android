@@ -36,7 +36,7 @@ class ImapServerSettingsValidator(
             override fun clientInfo() = ImapClientInfo(appName = clientInfoAppName, appVersion = clientInfoAppVersion)
         }
         val oAuth2TokenProvider = createOAuth2TokenProviderOrNull(authStateStorage)
-        val store = RealImapStore(serverSettings, config, trustedSocketFactory, oAuth2TokenProvider)
+        val store = K9ImapStore(serverSettings, config, trustedSocketFactory, oAuth2TokenProvider)
 
         return try {
             store.checkSettings()

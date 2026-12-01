@@ -30,7 +30,7 @@ interface ImapStore {
             trustedSocketFactory: TrustedSocketFactory,
             oauthTokenProvider: OAuth2TokenProvider?,
         ): ImapStore {
-            return RealImapStore(serverSettings, config, trustedSocketFactory, oauthTokenProvider)
+            return K9ImapStore(serverSettings, config, trustedSocketFactory, oauthTokenProvider)
         }
     }
 }

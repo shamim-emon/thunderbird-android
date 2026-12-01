@@ -27,7 +27,7 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.stub
 import org.mockito.kotlin.verify
 
-class RealImapStoreTest {
+class K9ImapStoreTest {
     private val imapStore = createTestImapStore()
 
     @Test
@@ -472,7 +472,7 @@ class RealImapStoreTest {
         config: ImapStoreConfig,
         trustedSocketFactory: TrustedSocketFactory,
         oauth2TokenProvider: OAuth2TokenProvider?,
-    ) : RealImapStore(
+    ) : K9ImapStore(
         serverSettings,
         config,
         trustedSocketFactory,

@@ -18,11 +18,11 @@ import net.thunderbird.core.common.exception.MessagingException
 import net.thunderbird.core.common.mail.Flag
 import net.thunderbird.legacy.logging.Log
 
-private const val TAG = "RealImapStore"
+private const val TAG = "K9ImapStore"
 
 private const val LAST_ASCII_CODE = 127
 
-internal open class RealImapStore(
+internal open class K9ImapStore(
     private val serverSettings: ServerSettings,
     override val config: ImapStoreConfig,
     private val trustedSocketFactory: TrustedSocketFactory,
@@ -317,7 +317,7 @@ internal open class RealImapStore(
     }
 
     private inner class StoreImapSettings : ImapSettings {
-        override val host: String = this@RealImapStore.host
+        override val host: String = this@K9ImapStore.host
         override val port: Int = serverSettings.port
         override val connectionSecurity: ConnectionSecurity = serverSettings.connectionSecurity
         override val authType: AuthType = serverSettings.authenticationType
@@ -330,15 +330,15 @@ internal open class RealImapStore(
         override val clientInfo: ImapClientInfo? = config.clientInfo().takeIf { serverSettings.isSendClientInfo }
 
         override var pathPrefix: String?
-            get() = this@RealImapStore.pathPrefix
+            get() = this@K9ImapStore.pathPrefix
             set(value) {
-                this@RealImapStore.pathPrefix = value
+                this@K9ImapStore.pathPrefix = value
             }
 
         override var pathDelimiter: String?
-            get() = this@RealImapStore.pathDelimiter
+            get() = this@K9ImapStore.pathDelimiter
             set(value) {
-                this@RealImapStore.pathDelimiter = value
+                this@K9ImapStore.pathDelimiter = value
             }
 
         override fun setCombinedPrefix(prefix: String?) {
