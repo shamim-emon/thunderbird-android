@@ -1,4 +1,4 @@
-package net.thunderbird.feature.navigation.drawer.dropdown.domain.usecase
+package net.thunderbird.feature.navigation.drawer.dropdown.fake
 
 import app.k9mail.legacy.message.controller.MessagingControllerMailChecker
 import app.k9mail.legacy.message.controller.MessagingListener

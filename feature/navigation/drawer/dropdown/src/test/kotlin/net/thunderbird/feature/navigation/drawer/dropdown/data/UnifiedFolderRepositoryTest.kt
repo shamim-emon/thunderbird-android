@@ -10,6 +10,7 @@ import kotlinx.coroutines.test.runTest
 import net.thunderbird.feature.account.UnifiedAccountId
 import net.thunderbird.feature.mail.folder.FolderRole
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.UnifiedDisplayFolder
+import net.thunderbird.feature.navigation.drawer.dropdown.fake.FakeMessageCountsProvider
 import net.thunderbird.feature.search.legacy.LocalMessageSearchType
 import net.thunderbird.feature.search.legacy.UnifiedFolderSelection
 

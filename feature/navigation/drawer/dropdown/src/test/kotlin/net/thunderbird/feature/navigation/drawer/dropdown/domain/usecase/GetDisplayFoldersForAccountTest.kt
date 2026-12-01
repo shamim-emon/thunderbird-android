@@ -13,6 +13,8 @@ import net.thunderbird.feature.mail.folder.FolderRole
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.DisplayFolder
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.MailDisplayFolder
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.UnifiedDisplayFolder
+import net.thunderbird.feature.navigation.drawer.dropdown.fake.FakeDisplayFolderRepository
+import net.thunderbird.feature.navigation.drawer.dropdown.fake.FakeUnifiedFolderRepository
 import net.thunderbird.feature.navigation.drawer.dropdown.ui.FakeData
 import app.k9mail.legacy.ui.folder.DisplayFolder as LegacyDisplayFolder
 

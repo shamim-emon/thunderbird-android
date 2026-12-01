@@ -6,6 +6,8 @@ import assertk.assertions.isEqualTo
 import kotlin.test.Test
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import net.thunderbird.feature.navigation.drawer.dropdown.fake.CheckMailParameters
+import net.thunderbird.feature.navigation.drawer.dropdown.fake.FakeMessagingControllerMailChecker
 
 internal class SyncAllAccountsTest {
 

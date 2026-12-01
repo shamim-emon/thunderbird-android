@@ -1,4 +1,4 @@
-package net.thunderbird.feature.navigation.drawer.dropdown.domain.usecase
+package net.thunderbird.feature.navigation.drawer.dropdown.fake
 
 import kotlinx.coroutines.flow.Flow
 import net.thunderbird.feature.mail.folder.FolderRole

@@ -1,4 +1,4 @@
-package net.thunderbird.feature.navigation.drawer.dropdown.data
+package net.thunderbird.feature.navigation.drawer.dropdown.fake
 
 import app.k9mail.legacy.message.controller.MessageCounts
 import app.k9mail.legacy.message.controller.MessageCountsProvider
