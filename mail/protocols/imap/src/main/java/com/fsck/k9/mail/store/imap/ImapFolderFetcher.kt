@@ -14,25 +14,13 @@ import com.fsck.k9.mail.ssl.TrustedSocketFactory
 /**
  * Fetches the list of folders from an IMAP server.
  */
-class ImapFolderFetcher internal constructor(
+class ImapFolderFetcher(
     private val trustedSocketFactory: TrustedSocketFactory,
     private val oAuth2TokenProviderFactory: OAuth2TokenProviderFactory?,
     private val clientInfoAppName: String,
     private val clientInfoAppVersion: String,
     private val imapStoreFactory: ImapStoreFactory,
 ) : FolderFetcher {
-    constructor(
-        trustedSocketFactory: TrustedSocketFactory,
-        oAuth2TokenProviderFactory: OAuth2TokenProviderFactory?,
-        clientInfoAppName: String,
-        clientInfoAppVersion: String,
-    ) : this(
-        trustedSocketFactory,
-        oAuth2TokenProviderFactory,
-        clientInfoAppName,
-        clientInfoAppVersion,
-        imapStoreFactory = ImapStore.Companion,
-    )
 
     @Suppress("TooGenericExceptionCaught")
     override fun getFolders(serverSettings: ServerSettings, authStateStorage: AuthStateStorage?): List<RemoteFolder> {

@@ -16,10 +16,10 @@ import com.fsck.k9.mail.store.imap.ImapStoreSettings
 import com.fsck.k9.mail.store.imap.ImapStoreSettings.autoDetectNamespace
 import com.fsck.k9.mail.store.imap.ImapStoreSettings.pathPrefix
 import com.fsck.k9.mailstore.MigrationsHelper
+import net.thunderbird.components.core.logging.Logger
 import net.thunderbird.core.android.account.Expunge
 import net.thunderbird.core.android.account.LegacyAccount
 import net.thunderbird.core.common.mail.Protocols
-import net.thunderbird.components.core.logging.Logger
 import net.thunderbird.legacy.logging.Log
 import okio.IOException
 import org.intellij.lang.annotations.Language
@@ -33,8 +33,8 @@ internal class MigrationTo90(
     private val db: SQLiteDatabase,
     private val migrationsHelper: MigrationsHelper,
     private val logger: Logger = Log,
-    private val imapStoreFactory: ImapStoreFactory = ImapStore.Companion,
 ) : KoinComponent {
+    private val imapStoreFactory: ImapStoreFactory by inject()
     private val trustedSocketFactory: TrustedSocketFactory by inject()
     private val clientInfoAppName: String by inject(named("ClientInfoAppName"))
     private val clientInfoAppVersion: String by inject(named("ClientInfoAppVersion"))

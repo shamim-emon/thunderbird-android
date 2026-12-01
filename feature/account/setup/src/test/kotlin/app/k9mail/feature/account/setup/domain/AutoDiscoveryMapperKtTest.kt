@@ -3,9 +3,9 @@ package app.k9mail.feature.account.setup.domain
 import app.k9mail.autodiscovery.api.AuthenticationType
 import app.k9mail.autodiscovery.api.ConnectionSecurity
 import app.k9mail.autodiscovery.api.DefaultIncomingServerSettings
+import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.autodiscovery.api.IncomingServerSettings
 import app.k9mail.autodiscovery.api.OutgoingServerSettings
-import app.k9mail.autodiscovery.api.DefaultOutgoingServerSettings
 import app.k9mail.feature.account.common.domain.entity.MailConnectionSecurity
 import assertk.assertFailure
 import assertk.assertThat

@@ -10,6 +10,7 @@ import com.fsck.k9.mail.ssl.TrustedSocketFactory
 import com.fsck.k9.mail.store.imap.IdleRefreshManager
 import com.fsck.k9.mail.store.imap.ImapClientInfo
 import com.fsck.k9.mail.store.imap.ImapStore
+import com.fsck.k9.mail.store.imap.ImapStoreFactory
 import com.fsck.k9.mail.transport.smtp.SmtpTransport
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -33,6 +34,7 @@ class DefaultImapBackendFactory(
     private val context: Context,
     private val clientInfoAppName: String,
     private val clientInfoAppVersion: String,
+    private val imapStoreFactory: ImapStoreFactory,
 ) : ImapBackendFactory {
     override fun createBackend(accountId: AccountId): Backend {
         val account = accountManager.findById(accountId) ?: error("Account not found: $accountId")
@@ -68,7 +70,7 @@ class DefaultImapBackendFactory(
             accountId = account.id,
             clientInfo = ImapClientInfo(appName = clientInfoAppName, appVersion = clientInfoAppVersion),
         )
-        return ImapStore.create(
+        return imapStoreFactory.create(
             serverSettings,
             config,
             trustedSocketFactory,

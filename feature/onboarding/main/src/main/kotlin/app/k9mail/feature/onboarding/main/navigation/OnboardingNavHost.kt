@@ -88,7 +88,9 @@ fun OnboardingNavHost(
                             navController.navigateToPermissions()
                         }
 
-                        AccountSetupRoute.ThundermailScanQrCodeRoute -> onFinish(OnboardingRoute.ThundermailScanQrCodeRoute)
+                        AccountSetupRoute.ThundermailScanQrCodeRoute -> onFinish(
+                            OnboardingRoute.ThundermailScanQrCodeRoute,
+                        )
 
                         AccountSetupRoute.ThundermailSignInRoute -> onFinish(OnboardingRoute.ThundermailSignInRoute)
                     }

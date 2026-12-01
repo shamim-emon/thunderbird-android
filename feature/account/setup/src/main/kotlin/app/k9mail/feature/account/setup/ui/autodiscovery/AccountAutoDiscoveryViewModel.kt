@@ -174,7 +174,8 @@ internal class AccountAutoDiscoveryViewModel(
         }
 
         val defaultIncomingServerSettings = settings.incomingServerSettings as DefaultIncomingServerSettings
-        val isOAuth = defaultIncomingServerSettings.authenticationTypes.first() == AutoDiscoveryAuthenticationType.OAuth2
+        val isOAuth =
+            defaultIncomingServerSettings.authenticationTypes.first() == AutoDiscoveryAuthenticationType.OAuth2
 
         if (isOAuth) {
             oAuthViewModel.initState(
