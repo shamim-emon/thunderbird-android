@@ -49,7 +49,7 @@ fun FeatureLauncherNavHost(
 
     NavHost(
         navController = navController,
-        startDestination = OnboardingRoute.Onboarding(),
+        startDestination = OnboardingRoute.ThundermailOnboardingRoute(),
         modifier = modifier,
     ) {
         changelogNavigation.registerRoutes(
@@ -62,7 +62,7 @@ fun FeatureLauncherNavHost(
             onBack = onBack,
             onFinish = {
                 when (it) {
-                    is OnboardingRoute.Onboarding -> {
+                    is OnboardingRoute.ThundermailOnboardingRoute -> {
                         messageListLauncher.launch(it.accountId)
                         activity.finish()
                     }

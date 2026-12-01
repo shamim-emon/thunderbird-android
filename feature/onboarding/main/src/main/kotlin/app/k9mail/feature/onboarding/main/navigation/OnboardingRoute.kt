@@ -6,7 +6,7 @@ import net.thunderbird.core.ui.navigation.Route
 interface OnboardingRoute : Route {
 
     @Serializable
-    data class Onboarding(
+    data class ThundermailOnboardingRoute(
         val accountId: String? = null,
     ) : OnboardingRoute {
         override val basePath: String = BASE_PATH

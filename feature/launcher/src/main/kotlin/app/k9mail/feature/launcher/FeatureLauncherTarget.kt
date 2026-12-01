@@ -75,7 +75,7 @@ sealed class FeatureLauncherTarget(
     )
 
     data object Onboarding : FeatureLauncherTarget(
-        deepLinkUri = OnboardingRoute.Onboarding().route().toUri(),
+        deepLinkUri = OnboardingRoute.ThundermailOnboardingRoute().route().toUri(),
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK,
     )
 

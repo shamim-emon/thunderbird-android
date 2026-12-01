@@ -1,7 +1,7 @@
 package app.k9mail.feature.onboarding.main.navigation
 
 import androidx.navigation.NavGraphBuilder
-import app.k9mail.feature.onboarding.main.navigation.OnboardingRoute.Onboarding
+import app.k9mail.feature.onboarding.main.navigation.OnboardingRoute.ThundermailOnboardingRoute
 import net.thunderbird.core.ui.navigation.deepLinkComposable
 
 class DefaultOnboardingNavigation : OnboardingNavigation {
@@ -11,7 +11,7 @@ class DefaultOnboardingNavigation : OnboardingNavigation {
         onFinish: (OnboardingRoute) -> Unit,
     ) {
         with(navGraphBuilder) {
-            deepLinkComposable<Onboarding>(Onboarding.BASE_PATH) {
+            deepLinkComposable<ThundermailOnboardingRoute>(ThundermailOnboardingRoute.BASE_PATH) {
                 OnboardingNavHost(
                     onFinish = onFinish,
                 )

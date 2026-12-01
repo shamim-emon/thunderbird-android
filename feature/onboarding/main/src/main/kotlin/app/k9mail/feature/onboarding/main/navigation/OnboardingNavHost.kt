@@ -115,7 +115,7 @@ fun OnboardingNavHost(
 
         composable(route = NESTED_NAVIGATION_ROUTE_PERMISSIONS) {
             PermissionsScreen(
-                onNext = { onFinish(OnboardingRoute.Onboarding(accountUuid)) },
+                onNext = { onFinish(OnboardingRoute.ThundermailOnboardingRoute(accountUuid)) },
             )
         }
     }
