@@ -37,8 +37,8 @@ class MessageReaderViewModelTest {
     fun `event UpdateAttachments should map non-inline attachments to ui items preserving order`() = runTest {
         // Arrange
         val testSubject = createTestSubject()
-        val first = fakeAttachment(uri = "uri-1", filename = "first.pdf", size = 10L, mimeType = "application/pdf")
-        val second = fakeAttachment(uri = "uri-2", filename = "second.txt", size = 20L, mimeType = "text/plain")
+        val first = fakeAttachmentMetadata(uri = "uri-1", filename = "first.pdf", size = 10L, mimeType = "application/pdf")
+        val second = fakeAttachmentMetadata(uri = "uri-2", filename = "second.txt", size = 20L, mimeType = "text/plain")
 
         // Act
         testSubject.event(
@@ -62,8 +62,8 @@ class MessageReaderViewModelTest {
     fun `event UpdateAttachments should filter out inline attachments`() = runTest {
         // Arrange
         val testSubject = createTestSubject()
-        val regular = fakeAttachment(uri = "uri-1", filename = "regular.pdf")
-        val inline = fakeAttachment(uri = "uri-2", filename = "inline.png", inline = true)
+        val regular = fakeAttachmentMetadata(uri = "uri-1", filename = "regular.pdf")
+        val inline = fakeAttachmentMetadata(uri = "uri-2", filename = "inline.png", inline = true)
 
         // Act
         testSubject.event(
@@ -87,8 +87,8 @@ class MessageReaderViewModelTest {
         // Arrange
         val mapper = FakeAttachmentViewInfoMapper()
         val testSubject = MessageReaderViewModel(attachmentViewInfoMapper = mapper)
-        val regular = fakeAttachment(uri = "uri-1", filename = "regular.pdf")
-        val inline = fakeAttachment(uri = "uri-2", filename = "inline.png", inline = true)
+        val regular = fakeAttachmentMetadata(uri = "uri-1", filename = "regular.pdf")
+        val inline = fakeAttachmentMetadata(uri = "uri-2", filename = "inline.png", inline = true)
 
         // Act
         testSubject.event(
@@ -107,8 +107,8 @@ class MessageReaderViewModelTest {
         // Arrange
         val testSubject = createTestSubject()
         val attachments = listOf(
-            fakeAttachment(uri = "uri-1", filename = "inline-1.png", inline = true),
-            fakeAttachment(uri = "uri-2", filename = "inline-2.png", inline = true),
+            fakeAttachmentMetadata(uri = "uri-1", filename = "inline-1.png", inline = true),
+            fakeAttachmentMetadata(uri = "uri-2", filename = "inline-2.png", inline = true),
         )
 
         // Act
@@ -152,7 +152,7 @@ class MessageReaderViewModelTest {
         val testSubject = createTestSubject()
         testSubject.event(
             MessageReaderViewContract.Event.UpdateAttachments(
-                nonInlineAttachments = listOf(fakeAttachment(uri = "uri-1", filename = "old.pdf")),
+                nonInlineAttachments = listOf(fakeAttachmentMetadata(uri = "uri-1", filename = "old.pdf")),
                 extraNonInlineAttachments = emptyList(),
             ),
         )
@@ -160,7 +160,7 @@ class MessageReaderViewModelTest {
         // Act
         testSubject.event(
             MessageReaderViewContract.Event.UpdateAttachments(
-                nonInlineAttachments = listOf(fakeAttachment(uri = "uri-2", filename = "new.pdf")),
+                nonInlineAttachments = listOf(fakeAttachmentMetadata(uri = "uri-2", filename = "new.pdf")),
                 extraNonInlineAttachments = emptyList(),
             ),
         )
@@ -182,7 +182,7 @@ class MessageReaderViewModelTest {
         // Act
         testSubject.event(
             MessageReaderViewContract.Event.UpdateAttachments(
-                nonInlineAttachments = listOf(fakeAttachment(uri = "uri-1", filename = "file.pdf")),
+                nonInlineAttachments = listOf(fakeAttachmentMetadata(uri = "uri-1", filename = "file.pdf")),
                 extraNonInlineAttachments = emptyList(),
             ),
         )
@@ -198,7 +198,7 @@ class MessageReaderViewModelTest {
     fun `event UpdateAttachments should update attachments`() = runTest {
         // Arrange
         val testSubject = createTestSubject()
-        val attachment = fakeAttachment(uri = "uri-1", filename = "file.pdf", size = 42L, mimeType = "application/pdf")
+        val attachment = fakeAttachmentMetadata(uri = "uri-1", filename = "file.pdf", size = 42L, mimeType = "application/pdf")
 
         // Act
         testSubject.event(
@@ -221,7 +221,7 @@ class MessageReaderViewModelTest {
     fun `event UpdateAttachments should flag extra attachments as encrypted`() = runTest {
         // Arrange
         val testSubject = createTestSubject()
-        val extra = fakeAttachment(uri = "uri-1", filename = "encrypted.pdf", size = 42L, mimeType = "application/pdf")
+        val extra = fakeAttachmentMetadata(uri = "uri-1", filename = "encrypted.pdf", size = 42L, mimeType = "application/pdf")
 
         // Act
         testSubject.event(
@@ -250,8 +250,8 @@ class MessageReaderViewModelTest {
     fun `event UpdateAttachments should only flag extra attachments as encrypted preserving order`() = runTest {
         // Arrange
         val testSubject = createTestSubject()
-        val regular = fakeAttachment(uri = "uri-1", filename = "regular.pdf")
-        val extra = fakeAttachment(uri = "uri-2", filename = "encrypted.pdf")
+        val regular = fakeAttachmentMetadata(uri = "uri-1", filename = "regular.pdf")
+        val extra = fakeAttachmentMetadata(uri = "uri-2", filename = "encrypted.pdf")
 
         // Act
         testSubject.event(
@@ -305,13 +305,13 @@ class MessageReaderViewModelTest {
             initialState = initialState,
         )
 
-    private fun fakeAttachment(
+    private fun fakeAttachmentMetadata(
         uri: String,
         filename: String,
         size: Long = 0L,
         inline: Boolean = false,
         mimeType: String? = null,
-    ): FakeAttachment = FakeAttachment(
+    ): FakeAttachmentMetadata = FakeAttachmentMetadata(
         uri = uri,
         filename = filename,
         sizeValue = size,
@@ -363,7 +363,7 @@ private class FakeAttachmentViewInfoMapper : AttachmentViewInfoMapper<Part> {
         error("toDomainItem() is not used by MessageReaderViewModel")
 }
 
-private class FakeAttachment(
+private class FakeAttachmentMetadata(
     override val uri: String,
     override val filename: String,
     override val isSupportedImage: Boolean = false,
